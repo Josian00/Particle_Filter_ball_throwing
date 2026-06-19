@@ -1,6 +1,7 @@
 # from itertools import permutations
 import numpy as np
 from scipy.optimize import linear_sum_assignment
+from sklearn.cluster import KMeans
 
 
 class ParticleFilterNBalls:
@@ -121,7 +122,25 @@ class ParticleFilterNBalls:
     def estimate(self):
         # return np.average(self.particles, weights=self.weights, axis=0)
         # return self.particles[np.argmax(self.weights)].copy()
-        est = np.average(self.particles, axis=0, weights=self.weights)
+        # est = np.average(self.particles, axis=0, weights=self.weights)
+        particles = self.particles  # (N, n_balls, 4)
+        weights = self.weights  # (N,)
+
+        N, n_balls, _ = particles.shape
+
+        # Alle (x, y) Positionen: (N * n_balls, 2)
+        positions = particles[:, :, :2].reshape(-1, 2)
+        w = np.repeat(weights, n_balls)  # (N * n_balls,)
+
+        km = KMeans(n_clusters=n_balls, random_state=int(self.rng.integers(0, 2**31)))
+        km.fit(positions, sample_weight=w)
+
+        centers = km.cluster_centers_  # (n_balls, 2)
+
+        # Erweitere auf (n_balls, 4) mit Dummy-Velocities = 0
+        est = np.zeros((n_balls, 4))
+        est[:, :2] = centers
+        est[:, 2:] = 0.0
         return est
 
     def resample(self):
