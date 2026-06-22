@@ -7,7 +7,7 @@ from simulation import generate_measurements, generate_time_grid, simulate_true_
 def main():
     SEED = 42
 
-    NUM_PARTICLES = 1000000
+    NUM_PARTICLES = 100000
     G = 9.81
 
     T_MAX = 5.0
@@ -15,8 +15,8 @@ def main():
     DT_MAX = 0.08
 
     MEASUREMENT_NOISE_STD = 1.0
-    PROCESS_NOISE_POS_STD = 0.4
-    PROCESS_NOISE_VEL_STD = 0.2
+    PROCESS_NOISE_POS_STD = 0.6
+    PROCESS_NOISE_VEL_STD = 0.1
 
     INIT_X_RANGE = (-25.0, 25.0)
     INIT_Y_RANGE = (0.0, 25.0)
@@ -32,6 +32,8 @@ def main():
         [
             [5.0, 2.0, 12.0, 18.0],
             [20.0, 1.5, 10.0, 20.0],
+            [12.0, 3.0, 7.0, 10.0],
+            [-8.0, 3.0, 5.0, 12.0],
         ]
     )
 
