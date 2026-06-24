@@ -1,6 +1,6 @@
 import numpy as np
 from particle_filter import ParticleFilterNBalls
-from plotting import plot_particle_filter_results
+from plotting import plot_particle_filter_results, animate_particle_filter_results
 from simulation import generate_measurements, generate_time_grid, simulate_true_states
 
 
@@ -72,11 +72,10 @@ def main():
     particle_history = []
 
     for k in range(len(times)):
-        current_valid = not np.any(np.isnan(measurements[k]))
         prev_valid = not np.any(np.isnan(measurements[k - 1])) if k > 0 else False
         if k > 0:
             dt = times[k] - times[k - 1]
-            if current_valid and prev_valid:
+            if prev_valid:
                 pf.resample()
             pf.predict(dt)
 
@@ -101,6 +100,20 @@ def main():
         title="Particle Filter for Multiple Balls",
         measurements_true=measurements_true,
     )
+    animate_particle_filter_results(
+    times=times,
+    true_states=true_states,
+    measurements=measurements,
+    measurement_available=measurement_available,
+    estimates=estimates,
+    particle_history=particle_history,
+    title="Particle Filter for Multiple Balls",
+    measurements_true=measurements_true,
+    max_particles_to_plot=2000,
+    interval=80,
+    save_path="particle_filter.gif",  # optional
+    fps=12,
+)
 
 
 if __name__ == "__main__":
