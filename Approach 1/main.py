@@ -72,11 +72,10 @@ def main():
     particle_history = []
 
     for k in range(len(times)):
-        current_valid = not np.any(np.isnan(measurements[k]))
         prev_valid = not np.any(np.isnan(measurements[k - 1])) if k > 0 else False
         if k > 0:
             dt = times[k] - times[k - 1]
-            if current_valid and prev_valid:
+            if prev_valid:
                 pf.resample()
             pf.predict(dt)
 
