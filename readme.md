@@ -13,9 +13,10 @@ This approach was implemented in a Python 3.12.13 environment and uses `numpy`, 
 10. New Simulation for multiple Balls with a perfect Sensor that knows exactly where each ball is at all times
 11. Running multiple Particle Filters for the multiple balls from the previous simulation
 12. Modifying the multiple balls simulation to forget which ball is which meaning the balls cant be distinguished from one another
-13. Modifying the Particle Filter to get initialized with an observation 
-14. Running the improved Particle Filters on the indistinguishable balls simulation with a NearestNeighbor approach
-15. Running the improved Particle Filters on the indistiguishable balls simulation with NN and dynamic creation and destruction of Filters
-16. modifying some Parameters
-17. Modifying the Simulation with multiple balls scrambled to include sensor failure and variable sensing times
-18. Running the improved Particle Filters on the modified Simulation while keeping Filters alive during sensor outage
+13. Modifying some parameters for the following simulations (This might mess with the previous simulations so be careful when rerunning cells above after executing this cell!!!)
+14. Modifying the Particle Filter to get initialized with an observation 
+15. Running the improved Particle Filters on the indistinguishable balls simulation with a NearestNeighbor approach
+16. Running the improved Particle Filters on the indistiguishable balls simulation with NN and dynamic creation and destruction of Filters
+17. modifying some Parameters
+18. Modifying the Simulation with multiple balls scrambled to include sensor failure and variable sensing times
+19. Running the improved Particle Filters on the modified Simulation while keeping Filters alive during sensor outage
