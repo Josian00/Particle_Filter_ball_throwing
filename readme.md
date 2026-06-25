@@ -1,5 +1,16 @@
+## Approach 1
+Following Packages are needed:  `numpy`, `matplotlib`, `scipy`, `sklearn`, `itertools`
+### Idea:
+The idea was that the number of balls is known in advance, and a particle filter is used to track all balls at the same time. Each particle represents the complete state of all balls, so the model can estimate their joint motion and evolution.
+### Structure:
+main.py: Main file containing parameter initialization and the main program.
+particle_filter.py: Implementation of the particle filter.
+plotting.py: Helper methods for plotting.
+simulation.py: Generates the timesteps and measurements with noise.
 ## Approach 2
 This approach was implemented in a Python 3.12.13 environment and uses `numpy`, `math`, `time`, `matplotlib`, `random`, `ipywidgets` and `IPython` libraries.
+### Idea:
+One particle filter is used per ball, so the number of balls does not need to be known in advance. Particle filters can be created dynamically for newly tracked balls and removed again if no measurement can be assigned to a filter anymore. Data association is performed using the nearest-neighbor approach.
 ### Explanations Cell by Cell
 1. Imports of Libraries
 2. Random Functions of previous Worksheets
